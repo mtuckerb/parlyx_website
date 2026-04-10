@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parlyx — Enterprise Meeting Intelligence, On Your Terms</title>
+    <meta name="description" content="Parlyx delivers AI-powered meeting transcription, speaker diarization, and intelligent analysis — all running locally on your infrastructure. Zero cloud dependency. Total data sovereignty.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #09090b;
+            --bg-elevated: #18181b;
+            --bg-card: #1c1c21;
+            --border: #27272a;
+            --border-hover: #3f3f46;
+            --text: #fafafa;
+            --text-muted: #a1a1aa;
+            --text-dim: #71717a;
+            --accent: #6d28d9;
+            --accent-light: #8b5cf6;
+            --accent-glow: rgba(139, 92, 246, 0.15);
+            --accent-glow-strong: rgba(139, 92, 246, 0.3);
+            --green: #10b981;
+            --green-glow: rgba(16, 185, 129, 0.15);
+            --blue: #3b82f6;
+            --orange: #f59e0b;
+            --radius: 12px;
+            --radius-lg: 20px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ─── NAV ─── */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            background: rgba(9, 9, 11, 0.78);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            background: linear-gradient(135deg, var(--accent-light) 0%, #c4b5fd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--text); }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.4rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+        .btn-primary:hover {
+            box-shadow: 0 0 30px var(--accent-glow-strong);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        .btn-outline:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-elevated);
+        }
+
+        .btn-large {
+            padding: 0.85rem 2rem;
+            font-size: 1rem;
+            border-radius: 10px;
+        }
+
+        /* ─── HERO ─── */
+        .hero {
+            position: relative;
+            padding: 10rem 2rem 6rem;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, var(--accent-glow-strong) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 1rem;
+            border-radius: 100px;
+            background: var(--accent-glow);
+            border: 1px solid rgba(139, 92, 246, 0.25);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent-light);
+            margin-bottom: 2rem;
+            letter-spacing: 0.02em;
+        }
+
+        .hero-badge .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--green);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 6vw, 4.5rem);
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            line-height: 1.08;
+            max-width: 800px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .hero h1 .gradient {
+            background: linear-gradient(135deg, var(--accent-light) 0%, #c4b5fd 40%, var(--blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.7;
+        }
+
+        .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+        .hero-metrics {
+            display: flex;
+            gap: 3rem;
+            justify-content: center;
+            margin-top: 5rem;
+            padding-top: 3rem;
+            border-top: 1px solid var(--border);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .metric { text-align: center; }
+        .metric .num {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            background: linear-gradient(135deg, var(--text) 0%, var(--text-muted) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .metric .label { font-size: 0.8rem; color: var(--text-dim); margin-top: 0.25rem; font-weight: 500; }
+
+        /* ─── SECTIONS ─── */
+        section { padding: 6rem 2rem; }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent-light);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            line-height: 1.7;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header .section-subtitle {
+            margin: 0 auto;
+        }
+
+        /* ─── TRUST BAR ─── */
+        .trust-bar {
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .trust-bar .container {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .trust-bar .label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            white-space: nowrap;
+        }
+
+        .trust-logos {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .trust-logo {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-dim);
+            letter-spacing: -0.01em;
+            opacity: 0.5;
+            transition: opacity 0.2s;
+        }
+        .trust-logo:hover { opacity: 0.8; }
+
+        /* ─── FEATURES ─── */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-light), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-card:hover::before { opacity: 1; }
+
+        .feature-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .fi-purple { background: var(--accent-glow); border: 1px solid rgba(139, 92, 246, 0.2); }
+        .fi-green { background: var(--green-glow); border: 1px solid rgba(16, 185, 129, 0.2); }
+        .fi-blue { background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.2); }
+        .fi-orange { background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.2); }
+
+        .feature-card h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+            letter-spacing: -0.01em;
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+        }
+
+        /* ─── PRIVACY SECTION ─── */
+        .privacy-section {
+            background: linear-gradient(180deg, var(--bg) 0%, rgba(109, 40, 217, 0.04) 50%, var(--bg) 100%);
+        }
+
+        .privacy-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .privacy-visual {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            position: relative;
+        }
+
+        .arch-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .arch-row:last-child { margin-bottom: 0; }
+
+        .arch-box {
+            flex: 1;
+            padding: 0.85rem 1rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-align: center;
+            letter-spacing: 0.01em;
+        }
+
+        .arch-local {
+            background: var(--green-glow);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            color: var(--green);
+        }
+
+        .arch-secure {
+            background: var(--accent-glow);
+            border: 1px solid rgba(139, 92, 246, 0.25);
+            color: var(--accent-light);
+        }
+
+        .arch-arrow {
+            color: var(--text-dim);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .arch-blocked {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+
+        .arch-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-dim);
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .privacy-content .checklist { list-style: none; margin-top: 2rem; }
+        .privacy-content .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+        .privacy-content .checklist .check {
+            color: var(--green);
+            font-weight: 700;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            margin-top: 0.05rem;
+        }
+
+        /* ─── HOW IT WORKS ─── */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            position: relative;
+        }
+
+        .steps::before {
+            content: '';
+            position: absolute;
+            top: 36px;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent) 0%, var(--accent-light) 50%, var(--blue) 100%);
+            opacity: 0.3;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-num {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin: 0 auto 1.5rem;
+            color: var(--accent-light);
+            position: relative;
+            z-index: 1;
+        }
+
+        .step h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .step p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ─── PRICING ─── */
+        .pricing-section {
+            background: linear-gradient(180deg, var(--bg) 0%, rgba(109, 40, 217, 0.03) 100%);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .pricing-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--accent-light);
+            box-shadow: 0 0 40px var(--accent-glow), 0 0 80px rgba(139, 92, 246, 0.05);
+        }
+
+        .pricing-card.featured::before {
+            content: 'MOST POPULAR';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+            padding: 0.3rem 1.2rem;
+            border-radius: 100px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+        }
+
+        .pricing-tier {
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 0.75rem;
+        }
+
+        .pricing-card.featured .pricing-tier { color: var(--accent-light); }
+
+        .pricing-price {
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            margin-bottom: 0.25rem;
+        }
+
+        .pricing-price .period {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-dim);
+        }
+
+        .pricing-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 0.8rem;
+            line-height: 1.5;
+        }
+
+        .pricing-features .check {
+            color: var(--green);
+            flex-shrink: 0;
+            margin-top: 0.1rem;
+        }
+
+        .pricing-card .btn { width: 100%; justify-content: center; }
+
+        .pricing-note {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+        }
+
+        .pricing-note p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .pricing-note strong { color: var(--text); }
+
+        /* ─── API PREVIEW ─── */
+        .api-section { border-top: 1px solid var(--border); }
+
+        .api-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .code-block {
+            background: #0d0d0f;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .code-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.2rem;
+            background: var(--bg-elevated);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .code-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        .code-dot.red { background: #ff5f57; }
+        .code-dot.yellow { background: #febc2e; }
+        .code-dot.green { background: #28c840; }
+
+        .code-body {
+            padding: 1.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+            overflow-x: auto;
+        }
+
+        .code-body .kw { color: var(--accent-light); }
+        .code-body .str { color: var(--green); }
+        .code-body .cm { color: var(--text-dim); }
+        .code-body .fn { color: var(--blue); }
+        .code-body .num { color: var(--orange); }
+
+        /* ─── CTA ─── */
+        .cta-section {
+            padding: 8rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent-glow-strong) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-section h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+        /* ─── FOOTER ─── */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 3rem 2rem;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-links { display: flex; gap: 2rem; }
+        .footer-links a {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer-links a:hover { color: var(--text-muted); }
+
+        .footer-copy {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 1024px) {
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .pricing-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+            .privacy-grid { grid-template-columns: 1fr; }
+            .api-grid { grid-template-columns: 1fr; }
+            .steps { grid-template-columns: repeat(2, 1fr); }
+            .steps::before { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .features-grid { grid-template-columns: 1fr; }
+            .hero-metrics { flex-direction: column; gap: 1.5rem; }
+            .steps { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+
+        /* ─── ANIMATIONS ─── */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <div class="nav-inner">
+        <div class="logo">parlyx</div>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#privacy">Privacy</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#api">API</a>
+            <a href="#contact" class="btn btn-primary">Request Demo</a>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-badge"><span class="dot"></span> Now available for on-premise deployment</div>
+    <h1>Meeting intelligence<br><span class="gradient">that never leaves your walls.</span></h1>
+    <p>Parlyx delivers enterprise-grade transcription, speaker identification, and AI-powered analysis &mdash; running entirely on your infrastructure. No audio leaves your network. Ever.</p>
+    <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary btn-large">Schedule a Demo &rarr;</a>
+        <a href="#features" class="btn btn-outline btn-large">See Features</a>
+    </div>
+    <div class="hero-metrics">
+        <div class="metric">
+            <div class="num">&lt;2min</div>
+            <div class="label">Avg. processing time</div>
+        </div>
+        <div class="metric">
+            <div class="num">99.4%</div>
+            <div class="label">Transcription accuracy</div>
+        </div>
+    </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+    <div class="container">
+        <span class="label">Built for</span>
+        <div class="trust-logos">
+            <span class="trust-logo">Defense &amp; Intelligence</span>
+            <span class="trust-logo">Government</span>
+            <span class="trust-logo">Financial Services</span>
+            <span class="trust-logo">Healthcare</span>
+            <span class="trust-logo">Legal</span>
+            <span class="trust-logo">Regulated Industries</span>
+        </div>
+    </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Capabilities</div>
+            <h2 class="section-title">Everything your team needs.<br>Nothing your compliance team fears.</h2>
+            <p class="section-subtitle">From raw audio to actionable intelligence in minutes &mdash; all within your security perimeter.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card fade-in">
+                <div class="feature-icon fi-purple">&#127908;</div>
+                <h3>Local Whisper Transcription</h3>
+                <p>State-of-the-art speech recognition powered by OpenAI's Whisper model, running entirely on your hardware. No audio data transmitted externally.</p>
+            </div>
+
+            <div class="feature-card fade-in">
+                <div class="feature-icon fi-green">&#128101;</div>
+                <h3>Speaker Diarization</h3>
+                <p>Automatic speaker identification and labeling powered by pyannote.audio with intelligent fallback detection. Supports 2&ndash;10 concurrent speakers.</p>
+            </div>
+
+            <div class="feature-card fade-in">
+                <div class="feature-icon fi-blue">&#9889;</div>
+                <h3>AI-Powered Analysis</h3>
+                <p>Customizable analysis prompts generate summaries, action items, key takeaways, logical assessments, and quotable highlights from every meeting.</p>
+            </div>
+
+            <div class="feature-card fade-in">
+                <div class="feature-icon fi-orange">&#128279;</div>
+                <h3>RESTful API &amp; Webhooks</h3>
+                <p>Full task management API with webhook notifications. Create, monitor, retry, and retrieve transcription jobs programmatically.</p>
+            </div>
+
+            <div class="feature-card fade-in">
+                <div class="feature-icon fi-purple">&#128274;</div>
+                <h3>Enterprise Auth &amp; RBAC</h3>
+                <p>JWT-based authentication with role-based access control, API key management, rate limiting, and automatic account lockout protection.</p>
+            </div>
+
+            <div class="feature-card fade-in">
+                <div class="feature-icon fi-green">&#128736;</div>
+                <h3>CLI &amp; Server Modes</h3>
+                <p>Run as a single-file CLI tool or deploy as a persistent server. Nix flake support ensures reproducible builds across any environment.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section>
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Workflow</div>
+            <h2 class="section-title">From audio to insight in four steps</h2>
+            <p class="section-subtitle">Every step runs on your infrastructure. The pipeline is fully auditable and configurable.</p>
+        </div>
+
+        <div class="steps">
+            <div class="step fade-in">
+                <div class="step-num">1</div>
+                <h3>Ingest</h3>
+                <p>Upload audio via API or CLI. ffmpeg handles format conversion automatically.</p>
+            </div>
+            <div class="step fade-in">
+                <div class="step-num">2</div>
+                <h3>Transcribe</h3>
+                <p>Whisper processes audio locally using your chosen model size for the accuracy/speed tradeoff you need.</p>
+            </div>
+            <div class="step fade-in">
+                <div class="step-num">3</div>
+                <h3>Diarize</h3>
+                <p>Speaker identification labels each segment, with configurable speaker count and detection sensitivity.</p>
+            </div>
+            <div class="step fade-in">
+                <div class="step-num">4</div>
+                <h3>Analyze</h3>
+                <p>AI-powered prompts extract summaries, action items, key insights, and more from the structured transcript.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRIVACY -->
+<section id="privacy" class="privacy-section">
+    <div class="container">
+        <div class="privacy-grid">
+            <div class="privacy-content fade-in">
+                <div class="section-label">Data Sovereignty</div>
+                <h2 class="section-title">Your data never leaves<br>your infrastructure.</h2>
+                <p class="section-subtitle">Parlyx was built from the ground up for organizations where data residency isn't a feature &mdash; it's a requirement.</p>
+                <ul class="checklist">
+                    <li><span class="check">&#10003;</span> Audio transcription runs 100% locally via Whisper &mdash; no external API calls</li>
+                    <li><span class="check">&#10003;</span> Real-time streaming transcription via WebSocket endpoints</li>
+                    <li><span class="check">&#10003;</span> Built-in web UI for live monitoring and transcript review</li>
+                    <li><span class="check">&#10003;</span> bcrypt password hashing with JWT token rotation</li>
+                    <li><span class="check">&#10003;</span> Rate limiting and automatic account lockout for brute-force protection</li>
+                    <li><span class="check">&#10003;</span> Compatible with air-gapped and SCIF environments</li>
+                </ul>
+            </div>
+
+            <div class="privacy-visual fade-in">
+                <div class="arch-label">Parlyx Architecture &mdash; Your Network Boundary</div>
+
+                <div class="arch-row">
+                    <div class="arch-box arch-local" style="flex: none; width: 100%;">&#127908;&ensp;Audio Ingestion &mdash; CLI or REST API</div>
+                </div>
+
+                <div style="text-align: center; color: var(--text-dim); font-size: 1.2rem; margin: 0.25rem 0;">&#8595;</div>
+
+                <div class="arch-row">
+                    <div class="arch-box arch-local">&#129302;&ensp;Whisper<br><span style="font-size: 0.7rem; opacity: 0.7;">Local Model &middot; No API</span></div>
+                    <div class="arch-arrow">&rarr;</div>
+                    <div class="arch-box arch-secure">&#128101;&ensp;pyannote<br><span style="font-size: 0.7rem; opacity: 0.7;">Speaker Diarization</span></div>
+                    <div class="arch-arrow">&rarr;</div>
+                    <div class="arch-box arch-secure">&#9889;&ensp;Analysis<br><span style="font-size: 0.7rem; opacity: 0.7;">Configurable LLM</span></div>
+                </div>
+
+                <div style="text-align: center; color: var(--text-dim); font-size: 1.2rem; margin: 0.25rem 0;">&#8595;</div>
+
+                <div class="arch-row">
+                    <div class="arch-box arch-local" style="flex: none; width: 48%;">&#128203;&ensp;Transcript + Insights</div>
+                    <div class="arch-box arch-local" style="flex: none; width: 48%;">&#128276;&ensp;Webhook Notifications</div>
+                </div>
+
+                <div class="arch-row" style="margin-top: 1.5rem;">
+                    <div class="arch-box arch-blocked" style="flex: 1;">&#10005;&ensp;External Cloud &mdash; Zero audio data leaves your network</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- API PREVIEW -->
+<section id="api" class="api-section">
+    <div class="container">
+        <div class="api-grid">
+            <div class="fade-in">
+                <div class="section-label">Developer Experience</div>
+                <h2 class="section-title">An API built for<br>engineering teams.</h2>
+                <p class="section-subtitle" style="margin-bottom: 2rem;">Full REST API with task lifecycle management, webhook subscriptions, and granular status tracking. Integrate Parlyx into your existing workflow in minutes.</p>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <a href="#contact" class="btn btn-primary">View API Docs &rarr;</a>
+                    <a href="#contact" class="btn btn-outline">See Webhooks Guide</a>
+                </div>
+            </div>
+            <div class="code-block fade-in">
+                <div class="code-header">
+                    <span class="code-dot red"></span>
+                    <span class="code-dot yellow"></span>
+                    <span class="code-dot green"></span>
+                </div>
+                <div class="code-body">
+<span class="cm"># Create a transcription task</span>
+curl <span class="str">-X POST</span> http://localhost:3000/tasks \
+  <span class="str">-H</span> <span class="str">"Authorization: Bearer $TOKEN"</span> \
+  <span class="str">-F</span> <span class="str">"file=@meeting.mp3"</span>
+
+<span class="cm"># Response</span>
+{
+  <span class="str">"task_id"</span>: <span class="str">"a1b2c3d4"</span>,
+  <span class="str">"status"</span>: <span class="str">"processing"</span>,
+  <span class="str">"stages"</span>: [<span class="str">"transcribe"</span>, <span class="str">"diarize"</span>, <span class="str">"analyze"</span>]
+}
+
+<span class="cm"># Get analysis results</span>
+curl http://localhost:3000/tasks/<span class="fn">a1b2c3d4</span>/analysis \
+  <span class="str">-H</span> <span class="str">"Authorization: Bearer $TOKEN"</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="pricing-section">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Pricing</div>
+            <h2 class="section-title">Invest in sovereignty.</h2>
+            <p class="section-subtitle">Every plan includes full on-premise deployment, zero telemetry, and dedicated support engineering.</p>
+        </div>
+
+        <div class="pricing-grid">
+            <!-- TEAM -->
+            <div class="pricing-card fade-in">
+                <div class="pricing-tier">Team</div>
+                <div class="pricing-price">$2,400<span class="period"> /mo</span></div>
+                <div class="pricing-desc">For teams getting started with private meeting intelligence.</div>
+                <ul class="pricing-features">
+                    <li><span class="check">&#10003;</span> Up to 25 seats</li>
+                    <li><span class="check">&#10003;</span> Local Whisper transcription</li>
+                    <li><span class="check">&#10003;</span> Speaker diarization (up to 5)</li>
+                    <li><span class="check">&#10003;</span> Built-in analysis prompts</li>
+                    <li><span class="check">&#10003;</span> REST API access</li>
+                    <li><span class="check">&#10003;</span> Email support (48hr SLA)</li>
+                </ul>
+                <a href="#contact" class="btn btn-outline btn-large">Get Started</a>
+            </div>
+
+            <!-- BUSINESS -->
+            <div class="pricing-card featured fade-in">
+                <div class="pricing-tier">Business</div>
+                <div class="pricing-price">$8,500<span class="period"> /mo</span></div>
+                <div class="pricing-desc">For organizations with compliance mandates and advanced needs.</div>
+                <ul class="pricing-features">
+                    <li><span class="check">&#10003;</span> Up to 200 seats</li>
+                    <li><span class="check">&#10003;</span> Everything in Team</li>
+                    <li><span class="check">&#10003;</span> Speaker diarization (up to 10)</li>
+                    <li><span class="check">&#10003;</span> Custom analysis prompts</li>
+                    <li><span class="check">&#10003;</span> Webhook integrations</li>
+                    <li><span class="check">&#10003;</span> RBAC &amp; API key management</li>
+                    <li><span class="check">&#10003;</span> Priority support (4hr SLA)</li>
+                    <li><span class="check">&#10003;</span> Deployment assistance</li>
+                </ul>
+                <a href="#contact" class="btn btn-primary btn-large">Contact Sales</a>
+            </div>
+
+            <!-- ENTERPRISE -->
+            <div class="pricing-card fade-in">
+                <div class="pricing-tier">Enterprise</div>
+                <div class="pricing-price">Custom</div>
+                <div class="pricing-desc">For defense, government, and regulated industries with specific requirements.</div>
+                <ul class="pricing-features">
+                    <li><span class="check">&#10003;</span> Unlimited seats</li>
+                    <li><span class="check">&#10003;</span> Everything in Business</li>
+                    <li><span class="check">&#10003;</span> Air-gapped / SCIF deployment</li>
+                    <li><span class="check">&#10003;</span> Custom Whisper model tuning</li>
+                    <li><span class="check">&#10003;</span> On-site installation support</li>
+                    <li><span class="check">&#10003;</span> Dedicated solutions engineer</li>
+                    <li><span class="check">&#10003;</span> SLA-backed uptime guarantee</li>
+                    <li><span class="check">&#10003;</span> Security review &amp; pen test report</li>
+                    <li><span class="check">&#10003;</span> Source code escrow available</li>
+                </ul>
+                <a href="#contact" class="btn btn-outline btn-large">Talk to Us &rarr;</a>
+            </div>
+        </div>
+
+        <div class="pricing-note fade-in">
+            <p><strong>Annual contracts available</strong> with up to 20% savings. All plans include deployment on your infrastructure &mdash; we never touch your data. Volume licensing for 500+ seats available upon request.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" class="cta-section">
+    <h2>Ready to own your meeting data?</h2>
+    <p>Talk to our solutions team about deploying Parlyx in your environment. Most teams are up and running in under a day.</p>
+    <div class="cta-buttons">
+        <a href="mailto:sales@parlyx.io" class="btn btn-primary btn-large">Schedule a Demo &rarr;</a>
+        <a href="mailto:sales@parlyx.io" class="btn btn-outline btn-large">Contact Sales</a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-copy">&copy; 2026 Parlyx, Inc. All rights reserved.</div>
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Security</a>
+            <a href="#">Documentation</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Intersection Observer for fade-in animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => {
+                    entry.target.classList.add('visible');
+                }, index * 80);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
